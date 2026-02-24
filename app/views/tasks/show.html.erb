@@ -1,0 +1,33 @@
+<div class="container py-4" style="max-width: 760px;">
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-start gap-3">
+        <div>
+          <h1 class="h3 mb-2"><%= @task.title %></h1>
+          <% if @task.details.present? %>
+            <p class="text-muted mb-3"><%= @task.details %></p>
+          <% else %>
+            <p class="text-muted mb-3">No details provided.</p>
+          <% end %>
+        </div>
+
+        <% if @task.completed %>
+          <span class="badge text-bg-success align-self-start">Done</span>
+        <% else %>
+          <span class="badge text-bg-secondary align-self-start">Todo</span>
+        <% end %>
+      </div>
+
+      <hr>
+
+      <div class="d-flex gap-2">
+        <%= link_to "Edit", edit_task_path(@task), class: "btn btn-primary" %>
+        <%= link_to "Back", tasks_path, class: "btn btn-outline-secondary" %>
+        <%= link_to "Delete",
+                    task_path(@task),
+                    data: { turbo_method: :delete, turbo_confirm: "Are you sure?" },
+                    class: "btn btn-outline-danger ms-auto" %>
+      </div>
+    </div>
+  </div>
+</div>

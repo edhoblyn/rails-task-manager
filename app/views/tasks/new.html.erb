@@ -1,0 +1,24 @@
+<div class="container py-4" style="max-width: 760px;">
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h1 class="h3 mb-4">New task</h1>
+
+      <%= form_with model: @task do |f| %>
+        <div class="mb-3">
+          <%= f.label :title, class: "form-label" %>
+          <%= f.text_field :title, class: "form-control", placeholder: "e.g. Laundry" %>
+        </div>
+
+        <div class="mb-3">
+          <%= f.label :details, class: "form-label" %>
+          <%= f.text_area :details, class: "form-control", rows: 4, placeholder: "Extra details..." %>
+        </div>
+
+        <div class="d-flex gap-2">
+          <%= f.submit "Create task", class: "btn btn-primary" %>
+          <%= link_to "Cancel", tasks_path, class: "btn btn-outline-secondary" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

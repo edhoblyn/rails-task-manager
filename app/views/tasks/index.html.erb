@@ -1,0 +1,49 @@
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="m-0">My tasks</h1>
+    <%= link_to "New task", new_task_path, class: "btn btn-primary" %>
+  </div>
+
+  <% if @tasks.empty? %>
+    <div class="alert alert-light border">
+      No tasks yet. Create one!
+    </div>
+  <% else %>
+    <ul class="list-group">
+      <% @tasks.each do |task| %>
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div class="me-3">
+            <div class="d-flex align-items-center gap-2">
+              <% if task.completed %>
+                <i class="fa-regular fa-square-check text-success"></i>
+              <% else %>
+                <i class="fa-regular fa-square text-secondary"></i>
+              <% end %>
+
+              <%= link_to task.title, task_path(task), class: "fw-semibold text-decoration-none" %>
+            </div>
+
+            <% if task.details.present? %>
+              <div class="text-muted small mt-1"><%= task.details %></div>
+            <% end %>
+          </div>
+
+          <div class="d-flex gap-2 align-items-center">
+            <% if task.completed %>
+              <span class="badge text-bg-success">Done</span>
+            <% else %>
+              <span class="badge text-bg-secondary">Todo</span>
+            <% end %>
+
+            <%= link_to "Edit", edit_task_path(task), class: "btn btn-outline-primary btn-sm" %>
+
+            <%= link_to "Delete",
+                        task_path(task),
+                        data: { turbo_method: :delete, turbo_confirm: "Are you sure?" },
+                        class: "btn btn-outline-danger btn-sm" %>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+</div>
